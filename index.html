@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Migration and the Philippines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        body {
+            background: linear-gradient(to bottom, #e0f7fa, #b2ebf2);
+            color: #004d40;
+            line-height: 1.6;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 77, 64, 0.8);
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            transition: background 0.3s;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffd600;
+        }
+        .banner {
+            position: relative;
+            background-image: url(migration.jpg); 
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            overflow: hidden;
+            margin-top: 60px; 
+        }
+        .banner .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 77, 64, 0.6);
+            z-index: 1;
+        }
+        .banner h1, .banner p {
+            position: relative;
+            z-index: 2;
+        }
+        .banner h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+            color: #e0f7fa;
+        }
+
+        .overview, .causes-effects, .philippine-context, .challenges, .solutions {
+            padding: 50px 10%;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        .overview {
+            background-color: #b2dfdb;
+            color: #004d40;
+        }
+        .overview h2 {
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+        .overview p {
+            margin-bottom: 15px;
+        }
+        .causes-effects, .philippine-context, .challenges, .solutions {
+            background-color: #004d40;
+            color: #e0f2f1;
+        }
+        .causes-effects h2, .philippine-context h2, .challenges h2, .solutions h2 {
+            color: #ffd600;
+            margin-bottom: 20px;
+        }
+        .causes-effects p, .philippine-context p, .challenges p, .solutions p {
+            margin-bottom: 15px;
+        }
+        .causes-effects img, .philippine-context img, .challenges img, .solutions img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        .team {
+            background-color: #b2dfdb;
+            color: #004d40;
+            text-align: center;
+            padding: 50px 10%;
+            border-radius: 10px;
+        }
+        .team h2 {
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+        .team p {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .team-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .team-member {
+            background-color: #004d40;
+            color: #e0f2f1;
+            border-radius: 10px;
+            padding: 20px;
+            width: 180px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .team-member img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #00c6ff;
+        }
+        .team-member h3 {
+            margin-bottom: 5px;
+        }
+        .team-member p {
+            font-size: 0.9rem;
+            color: #a2f161;
+        }
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact {
+            background-color: #b2dfdb;
+            color: #004d40;
+            text-align: center;
+            padding: 50px 10%;
+            border-radius: 10px;
+        }
+        .contact h2 {
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+        .contact p {
+            margin-bottom: 15px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .footer {
+            background: linear-gradient(to right, #00796b, #004d40);
+            color: #e0f2f1;
+            text-align: center;
+            padding: 20px 10%;
+            font-size: 0.9rem;
+            border-top: 3px solid #00c6ff;
+            box-shadow: 0 -5px 10px rgba(0,0,0,0.2);
+        }
+        .footer p {
+            margin: 0;
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#causes-effects">Causes & Effects</a>
+        <a href="#philippine-context">Philippine Context</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#team">Our Team</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="banner">
+        <div class="overlay"></div>
+        <h1>Global Migration and the Philippines</h1>
+        <p>Examining migration trends, their impacts, and the ethical responsibilities of global citizens</p>
+    </div>
+
+    <!-- Overview -->
+    <div class="overview" id="overview">
+        <h2>Overview of Global Migration</h2>
+        <p>Global migration is the movement of people across countries in search of better opportunities, safety, or education. It is closely connected to globalization, linking economies, cultures, and societies worldwide.</p>
+        <p>The Philippines is one of the top labor-exporting countries, with millions of Overseas Filipino Workers (OFWs) contributing significantly to the economy through remittances. Migration affects individuals, families, and communities, highlighting the responsibilities of global citizens to support fair and ethical migration practices.</p>
+    </div>
+
+    <!-- Causes & Effects -->
+    <div class="causes-effects" id="causes-effects">
+        <h2>Causes & Effects of Migration</h2>
+        <p><strong>Causes:</strong> Economic inequality, lack of local employment, educational opportunities, political instability, and natural disasters are primary drivers of migration.</p>
+        <p><strong>Effects:</strong> Migration provides economic benefits through remittances and skills transfer. However, it also leads to family separation, cultural adjustment challenges, and sometimes exploitation of workers abroad.</p>
+        <img src="poverty.jpg" alt="Causes of Migration">
+    </div>
+
+    <!-- Philippine Context -->
+    <div class="philippine-context" id="philippine-context">
+        <h2>Impact on the Philippines</h2>
+        <p>Filipino migration has a deep impact on the nation. Remittances support local economies, fund education, and improve living standards. The diaspora fosters cultural exchange and global networking.</p>
+        <p>However, the country also faces challenges like brain drain, family separation, and the social costs of adjusting to labor demands abroad. Understanding these impacts is crucial for ethical and sustainable migration policies.</p>
+        <img src="effect.jpg" alt="Filipino Migrants">
+    </div>
+
+    <!-- Challenges -->
+    <div class="challenges" id="challenges">
+        <h2>Challenges of Migration</h2>
+        <p>Many Filipino migrants face human trafficking, low wages, and limited access to social protections. Integration in host countries can be difficult, and policy gaps sometimes leave migrants vulnerable.</p>
+        <p>Global coordination and national support programs are necessary to protect the rights and welfare of migrants, ensuring their safety and dignity.</p>
+        <img src="trafficking.png" alt="Migration Challenges">
+    </div>
+
+    <!-- Solutions / Call to Action -->
+    <div class="solutions" id="solutions">
+        <h2>Solutions & Call to Action</h2>
+        <p>Global citizens have ethical responsibilities to support fair and safe migration. Solutions include:</p>
+        <ul>
+            <li>Strengthening policies that protect migrant rights</li>
+            <li>Providing social and financial support to OFWs and their families</li>
+            <li>Raising awareness about safe migration practices</li>
+            <li>Promoting international cooperation for equitable labor agreements</li>
+        </ul>
+        <p>By taking informed actions, individuals can contribute to a more ethical and sustainable global migration system.</p>
+        <img src="laws.jpg" alt="Migration Solutions">
+    </div>
+
+    <!-- Our Team -->
+    <div class="team" id="team">
+        <h2>Our Team</h2>
+        <p>Meet the team who developed this website on Global Migration:</p>
+        <div class="team-cards">
+            <div class="team-member">
+                <img src="nikki.png" alt="Skyiee Wee">
+                <h3>Nikki Sixx Centino</h3>
+                <p>Leader</p>
+            </div>
+            <div class="team-member">
+                <img src="arguelles.png" alt="Member 2">
+                <h3>John Carlo Arguelles</h3>
+                <p>Member</p>
+            </div>
+            <div class="team-member">
+                <img src="baysa.png" alt="Member 3">
+                <h3>Kenneth Bryan Baysa</h3>
+                <p>Member</p>
+            </div>
+            <div class="team-member">
+                <img src="me.jpeg" alt="Member 4">
+                <h3>Rhon Joseph V. Macaro</h3>
+                <p>Member</p>
+            </div>
+            <div class="team-member">
+                <img src="manalili.jpg" alt="Member 5">
+                <h3>Carl Nelson Manalili</h3>
+                <p>Member</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>If you want to reach our team for questions or collaboration, please contact us at:</p>
+        <p><strong>Email:</strong> globalmigrationteam@example.com</p>
+        <p>We’ll be happy to respond to your inquiries!</p>
+    </div>
+
+    <script>
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50){
+                nav.style.background = 'rgba(0, 77, 64, 0.7)';
+            } else {
+                nav.style.background = 'rgba(0, 77, 64, 0.8)';
+            }
+        });
+    </script>
+</body>
+<footer class="footer">The Global Citizen's Showcase @2025. Made by Group 8</footer>
+</html>
